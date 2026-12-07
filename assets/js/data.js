@@ -14,7 +14,8 @@ const SITE = {
 
 /*
   Fields:
-  - type:   "concept" (portfolio practice project) or "academic" (real university project)
+  - type:   "concept" (portfolio practice project), "academic" (real university project) or "ai" (published AI content)
+  - thumbs/link: AI cards only -> preview images and the TikTok video to open
   - kind:   thumbnail style -> dash | site | shop | widget | mail | mobile
   - status: "live" (demo exists) or "soon" (not built yet)
   - demo:   optional sub-folder of the live demo (e.g. "demo/" for React builds)
@@ -34,6 +35,38 @@ const PROJECTS = [
     title: "Jelajah & Event Semarang", cat: "Academic",
     desc: "Mobile app for discovering tourist spots and local events in Semarang.",
     stack: "Flutter · Dart" },
+
+  // ---------- AI content (real, published on TikTok @risworlds) ----------
+  { slug: "ai-fantasy", type: "ai", kind: "ai", status: "live", featured: true,
+    title: "Royal & Fantasy AI Templates", cat: "AI Content",
+    desc: "CapCut AI templates that turn a selfie into a queen, vampire or royal portrait: costume, crown, lighting and background generated with AI, then cut to music as a ready-to-use template. 24 videos published.",
+    stack: "CapCut \u00b7 AI image \u00b7 AI video",
+    thumbs: ["assets/img/ai/7605878732062035218.jpg", "assets/img/ai/7609425771915922695.jpg", "assets/img/ai/7606791167237180680.jpg"],
+    link: "https://www.tiktok.com/@risworlds/video/7605878732062035218" },
+  { slug: "ai-couple", type: "ai", kind: "ai", status: "live", featured: false,
+    title: "Couple & Wedding AI Templates", cat: "AI Content",
+    desc: "Couple and wedding templates for Valentine's, anniversaries and proposals: two photos in, a romantic AI photoshoot out, with matching outfits, poses and scenes. 29 videos published.",
+    stack: "CapCut \u00b7 AI image \u00b7 AI video",
+    thumbs: ["assets/img/ai/7605184105289960722.jpg", "assets/img/ai/7609412972791729415.jpg", "assets/img/ai/7605245441071975698.jpg"],
+    link: "https://www.tiktok.com/@risworlds/video/7605184105289960722" },
+  { slug: "ai-editorial", type: "ai", kind: "ai", status: "live", featured: false,
+    title: "Editorial AI Photoshoots", cat: "AI Content",
+    desc: "Studio-style AI portraits: fashion looks, beauty close-ups and aesthetic photoshoots, made as CapCut templates people can use with their own photo. 30 videos published.",
+    stack: "CapCut \u00b7 AI image \u00b7 AI video",
+    thumbs: ["assets/img/ai/7605886168181296402.jpg", "assets/img/ai/7607672925998550279.jpg", "assets/img/ai/7606757426875862280.jpg"],
+    link: "https://www.tiktok.com/@risworlds/video/7605886168181296402" },
+  { slug: "ai-lifestyle", type: "ai", kind: "ai", status: "live", featured: false,
+    title: "Lifestyle & Cultural AI Templates", cat: "AI Content",
+    desc: "Everyday and seasonal templates: pets, travel and selfie trends, plus cultural looks like Chinese New Year outfits and kimono, generated with AI and edited in CapCut. 20 videos published.",
+    stack: "CapCut \u00b7 AI image \u00b7 AI video",
+    thumbs: ["assets/img/ai/7605432568221240584.jpg", "assets/img/ai/7607717234777115922.jpg", "assets/img/ai/7607717735207849223.jpg"],
+    link: "https://www.tiktok.com/@risworlds/video/7605432568221240584" },
+  { slug: "ai-drama", type: "ai", kind: "ai", status: "live", featured: true,
+    title: "AI Drama & Anime Series", cat: "AI Content",
+    desc: "Illustrated and anime-style stories, including a multi-episode AI drama with consistent characters, storyboard, dialogue and scene-by-scene editing in CapCut. 5 videos published.",
+    stack: "CapCut \u00b7 AI image \u00b7 AI video",
+    thumbs: ["assets/img/ai/7612320533593492743.jpg", "assets/img/ai/7606761914873531655.jpg", "assets/img/ai/7606900834546355474.jpg"],
+    link: "https://www.tiktok.com/@risworlds/video/7612320533593492743" },
 
   // ---------- Concept projects ----------
   { slug: "medora", demo: "demo/", type: "concept", kind: "dash", status: "live", featured: true,

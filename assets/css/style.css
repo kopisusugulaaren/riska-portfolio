@@ -268,3 +268,8 @@ a:hover { opacity: .75; }
   html { scroll-behavior: auto; }
   body { transition: none; }
 }
+
+/* ---------- AI content cards ---------- */
+.thumb.ai-thumb { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 0; background: var(--ink); }
+.thumb.ai-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.thumb.ai-thumb:hover img { transform: scale(1.04); }

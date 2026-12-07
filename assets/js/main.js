@@ -63,6 +63,10 @@ function mockup(kind) {
 }
 
 function projectLinks(p) {
+  if (p.type === "ai") {
+    return `<a class="demo" href="${p.link}" target="_blank" rel="noopener">Watch on TikTok ↗</a>
+          <a href="https://www.tiktok.com/@risworlds" target="_blank" rel="noopener">All videos ↗</a>`;
+  }
   if (p.type === "academic") {
     return '<span class="soon">University project · code available on request</span>';
   }
@@ -77,12 +81,15 @@ function projectLinks(p) {
 
 function cardHtml(p, index) {
   const num = String(index + 1).padStart(2, "0");
-  const badge = p.type === "academic"
-    ? '<span class="badge real">Real project</span>'
-    : '<span class="badge">Concept</span>';
+  const badge = p.type === "concept"
+    ? '<span class="badge">Concept</span>'
+    : '<span class="badge real">Real project</span>';
+  const thumb = p.type === "ai"
+    ? `<a class="thumb ai-thumb" href="${p.link}" target="_blank" rel="noopener" aria-label="Watch ${escapeHtml(p.title)} on TikTok">${p.thumbs.map((src) => `<img src="${src}" alt="" loading="lazy">`).join("")}</a>`
+    : `<div class="thumb" data-kind="${p.kind}">${mockup(p.kind)}</div>`;
   return `
     <article class="card">
-      <div class="thumb" data-kind="${p.kind}">${mockup(p.kind)}</div>
+      ${thumb}
       <div class="card-meta"><span>${num} — ${escapeHtml(p.cat)}</span>${badge}</div>
       <h3>${escapeHtml(p.title)}</h3>
       <p class="desc">${escapeHtml(p.desc)}</p>
