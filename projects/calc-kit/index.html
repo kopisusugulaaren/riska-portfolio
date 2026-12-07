@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calc Kit — Embeddable Calculators</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.6 Inter, system-ui, sans-serif; color: #0F172A; background: #F4F6FA; }
+    header { max-width: 1160px; margin: 0 auto; padding: 48px 20px 8px; }
+    h1 { margin: 0; font-size: clamp(32px, 5vw, 48px); letter-spacing: -.02em; }
+    header p { margin: 10px 0 0; max-width: 640px; color: #55627A; }
+    main { max-width: 1160px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 28px; }
+    section h2 { margin: 0 0 4px; font-size: 18px; }
+    section > p { margin: 0 0 14px; color: #55627A; font-size: 14px; }
+    iframe { width: 100%; border: 0; display: block; }
+    code { background: #E6EBF3; padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+    footer { text-align: center; color: #55627A; font-size: 13px; padding: 20px; border-top: 1px solid #D7DEEA; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Calc Kit</h1>
+    <p>Two lightweight calculators that paste into any page builder as a single HTML block — no libraries, no backend, styles scoped so they never clash with the host site.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Car transport quote</h2>
+      <p>Source: <code>embed/quote-calculator.html</code></p>
+      <iframe src="embed/quote-calculator.html" title="Car transport quote calculator" height="640" loading="lazy"></iframe>
+    </section>
+    <section>
+      <h2>Business climate rank estimator</h2>
+      <p>Source: <code>embed/rank-calculator.html</code></p>
+      <iframe src="embed/rank-calculator.html" title="Business climate rank estimator" height="760" loading="lazy"></iframe>
+    </section>
+  </main>
+  <footer>Concept project by Riska Nanda Istiqomah · Quote prices are illustrative.</footer>
+</body>
+</html>

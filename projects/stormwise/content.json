@@ -1,0 +1,130 @@
+{
+  "title": "Stormwise",
+  "subtitle": "How ready are you for extreme weather? Pick a scenario and answer three questions.",
+  "scenarios": [
+    {
+      "id": "flooding",
+      "name": "Flooding",
+      "intro": "Heavy rain has fallen for two days and rivers near your town are rising.",
+      "questions": [
+        {
+          "prompt": "Water is flowing across the road on your way home. What should you do?",
+          "options": [
+            "Drive through slowly in a low gear",
+            "Turn around and find another route",
+            "Get out and walk across to check the depth",
+            "Follow the car in front of you"
+          ],
+          "answer": 1,
+          "explanation": "Moving water is stronger than it looks. About 15 cm can knock an adult over and around 30 cm can float many cars. Turn around, don't drown.",
+          "source": { "label": "Ready.gov — Floods", "url": "https://www.ready.gov/floods" }
+        },
+        {
+          "prompt": "A flood warning is issued for your area. What is the best first step?",
+          "options": [
+            "Move to the basement to stay safe",
+            "Wait until you can see water outside",
+            "Move to higher ground and follow official instructions",
+            "Open the doors so water can flow through"
+          ],
+          "answer": 2,
+          "explanation": "A warning means flooding is happening or about to happen. Get to higher ground and follow evacuation orders from local authorities.",
+          "source": { "label": "Ready.gov — Floods", "url": "https://www.ready.gov/floods" }
+        },
+        {
+          "prompt": "The water has gone down and you return home. Which action is safe?",
+          "options": [
+            "Plug in appliances that got wet to see if they still work",
+            "Avoid touching floodwater and wear gloves and boots while cleaning",
+            "Drink tap water right away",
+            "Let children play in the remaining puddles"
+          ],
+          "answer": 1,
+          "explanation": "Floodwater can carry sewage, chemicals and debris, and wet electrics can be live. Protect your skin and wait for an all-clear before using water or power.",
+          "source": { "label": "Ready.gov — Floods", "url": "https://www.ready.gov/floods" }
+        }
+      ]
+    },
+    {
+      "id": "heatwave",
+      "name": "Heatwave",
+      "intro": "Temperatures are forecast to stay above 35 °C for the next five days.",
+      "questions": [
+        {
+          "prompt": "You want to go for a run. When is the safest time?",
+          "options": [
+            "Around noon, to get it done quickly",
+            "Early in the morning, when it is coolest",
+            "Mid-afternoon, after lunch",
+            "Any time, as long as you wear a cap"
+          ],
+          "answer": 1,
+          "explanation": "Limit hard activity to the coolest part of the day, usually early morning, and drink water before you feel thirsty.",
+          "source": { "label": "Ready.gov — Extreme Heat", "url": "https://www.ready.gov/heat" }
+        },
+        {
+          "prompt": "A friend is confused, has a very high body temperature and hot skin. What does this suggest?",
+          "options": [
+            "Mild tiredness — let them sleep it off",
+            "Possible heat stroke — call emergency services and cool them down",
+            "Normal sweating — give them a hot drink",
+            "A cold — give them a blanket"
+          ],
+          "answer": 1,
+          "explanation": "Heat stroke is a medical emergency. Call for help, move the person somewhere cooler and use cool cloths or a cool bath while you wait.",
+          "source": { "label": "Ready.gov — Extreme Heat", "url": "https://www.ready.gov/heat" }
+        },
+        {
+          "prompt": "How can you keep your home cooler without air conditioning?",
+          "options": [
+            "Keep curtains open all day for light",
+            "Use the oven to dry the air",
+            "Close blinds during the day and open windows when it is cooler at night",
+            "Seal every window, day and night"
+          ],
+          "answer": 2,
+          "explanation": "Blocking direct sun during the day and letting in cooler night air keeps indoor temperatures down. Spend the hottest hours somewhere air-conditioned if you can.",
+          "source": { "label": "Ready.gov — Extreme Heat", "url": "https://www.ready.gov/heat" }
+        }
+      ]
+    },
+    {
+      "id": "thunderstorms",
+      "name": "Severe thunderstorms",
+      "intro": "A strong thunderstorm is moving toward the park where you are having a picnic.",
+      "questions": [
+        {
+          "prompt": "You hear thunder. What should you do?",
+          "options": [
+            "Keep going until you see lightning",
+            "Go indoors to a solid building or a hard-topped vehicle",
+            "Lie flat on the open grass",
+            "Open an umbrella and stay where you are"
+          ],
+          "answer": 1,
+          "explanation": "If you can hear thunder, you are close enough to be struck. When thunder roars, go indoors.",
+          "source": { "label": "Ready.gov — Thunderstorms & Lightning", "url": "https://www.ready.gov/thunderstorms-lightning" }
+        },
+        {
+          "prompt": "Which of these places is NOT safe shelter during lightning?",
+          "options": [
+            "A house or office building",
+            "A car with a metal roof, windows closed",
+            "Under a tall, isolated tree",
+            "A shopping centre"
+          ],
+          "answer": 2,
+          "explanation": "Lightning tends to strike tall objects. Sheltering under an isolated tree puts you at risk. Open shelters like picnic pavilions are not safe either.",
+          "source": { "label": "Ready.gov — Thunderstorms & Lightning", "url": "https://www.ready.gov/thunderstorms-lightning" }
+        },
+        {
+          "prompt": "The storm has passed. How long should you wait after the last thunder before going back outside?",
+          "options": ["30 seconds", "5 minutes", "30 minutes", "No need to wait"],
+          "answer": 2,
+          "explanation": "Lightning can strike well after the rain stops. Wait at least 30 minutes after the last clap of thunder.",
+          "source": { "label": "Ready.gov — Thunderstorms & Lightning", "url": "https://www.ready.gov/thunderstorms-lightning" }
+        }
+      ]
+    }
+  ]
+}

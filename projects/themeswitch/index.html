@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Themeswitch — Light / Dark / System toggle</title>
+  <!-- Apply the saved theme before the page paints (prevents a flash) -->
+  <script>try{var t=localStorage.getItem("ts-theme")||"system";document.documentElement.dataset.theme=(t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches))?"dark":"light"}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="themeswitch.css">
+  <style>
+    :root {
+      --bg: #FBFAF7; --text: #1C1B19; --muted: #625F58; --line: #E4E0D7; --card: #FFFFFF; --brand: #2F6B4F;
+      --ts-line: var(--line); --ts-text: var(--text); --ts-active-bg: var(--text); --ts-active-text: var(--bg);
+      --ts-popover: var(--card); --ts-focus: var(--brand);
+    }
+    [data-theme="dark"] {
+      --bg: #141513; --text: #EDEBE6; --muted: #A8A59D; --line: #2E302C; --card: #1C1E1B; --brand: #7FD1A6;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Manrope, system-ui, sans-serif; transition: background .2s, color .2s; }
+    .bar { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); z-index: 10; }
+    .bar-in { max-width: 1080px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .logo { font-weight: 800; font-size: 20px; text-decoration: none; color: var(--text); }
+    .logo span { color: var(--brand); }
+    .links { display: flex; align-items: center; gap: 22px; }
+    .links a { color: var(--text); text-decoration: none; font-size: 15px; }
+    @media (max-width: 560px) { .links a { display: none; } }
+    main { max-width: 1080px; margin: 0 auto; padding: 64px 20px; }
+    h1 { margin: 0; font-size: clamp(36px, 6vw, 60px); line-height: 1.05; letter-spacing: -.02em; }
+    .lead { max-width: 600px; color: var(--muted); font-size: 18px; margin: 16px 0 0; }
+    .demo { margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .card h2 { margin: 0 0 6px; font-size: 18px; }
+    .card p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+    .status { font-family: ui-monospace, Consolas, monospace; font-size: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+    ul.checks { margin: 0; padding-left: 20px; color: var(--muted); }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px; border-top: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-in">
+      <a class="logo" href="./">Harbor<span>&amp;</span>Pine</a>
+      <nav class="links" aria-label="Main">
+        <a href="#">Studio</a><a href="#">Work</a><a href="#">Contact</a>
+        <!-- Toggle #1: compact icon menu for the top bar -->
+        <div data-themeswitch="menu"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>One theme choice, everywhere on the page.</h1>
+    <p class="lead">Pick Light, Dark or System. System follows your phone or computer and updates by itself. Your choice is remembered next visit, and every toggle stays in sync — even across open tabs.</p>
+
+    <div class="demo">
+      <section class="card">
+        <h2>Segmented toggle</h2>
+        <p>Use the arrow keys when it has focus.</p>
+        <!-- Toggle #2 -->
+        <div data-themeswitch="segmented" aria-label="Color theme (main)"></div>
+      </section>
+      <section class="card">
+        <h2>Second toggle, same page</h2>
+        <p>Change any toggle and the others follow.</p>
+        <!-- Toggle #3 -->
+        <div data-themeswitch="segmented" aria-label="Color theme (sidebar)"></div>
+      </section>
+      <section class="card">
+        <h2>Current state</h2>
+        <p>Updated from the <code>themeswitch:change</code> event.</p>
+        <div class="status" id="status" aria-live="polite">—</div>
+      </section>
+      <section class="card">
+        <h2>What it handles</h2>
+        <ul class="checks">
+          <li>Light, Dark and System modes</li>
+          <li>Remembers the choice (localStorage)</li>
+          <li>Live update when the device theme changes</li>
+          <li>Keyboard and screen-reader friendly</li>
+          <li>No flash of the wrong theme on load</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>Concept project by Riska Nanda Istiqomah · Drop-in script: themeswitch.js + themeswitch.css</footer>
+
+  <script src="themeswitch.js"></script>
+  <script>
+    function showStatus(detail) {
+      document.getElementById("status").textContent = "choice: " + detail.choice + "  →  theme: " + detail.theme;
+    }
+    document.addEventListener("themeswitch:change", function (e) { showStatus(e.detail); });
+    showStatus({ choice: Themeswitch.get(), theme: document.documentElement.dataset.theme });
+  </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!--
+  Car Transport Quote Calculator — self-contained embed.
+  Copy everything between "EMBED START" and "EMBED END" into any HTML block
+  (ClickFunnels custom HTML/JS element, WordPress Custom HTML block, Webflow embed…).
+  All classes start with "qc-" so they do not clash with the host page.
+  Prices are illustrative: edit the RATES object in the script to match real pricing.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Transport Quote Calculator</title>
+<style>body{margin:0;background:transparent}</style>
+</head>
+<body>
+<!-- EMBED START -->
+<div class="qc-root">
+  <style>
+    .qc-root { --qc-brand: #0E5BD8; --qc-ink: #0F172A; --qc-muted: #55627A; --qc-line: #D7DEEA; --qc-bg: #FFFFFF;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--qc-ink); }
+    .qc-root * { box-sizing: border-box; }
+    .qc-card { background: var(--qc-bg); border: 1px solid var(--qc-line); border-radius: 16px; padding: 24px; max-width: 520px; margin: 0 auto; }
+    .qc-title { margin: 0; font-size: 22px; line-height: 1.2; }
+    .qc-sub { margin: 6px 0 20px; color: var(--qc-muted); font-size: 14px; }
+    .qc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .qc-field { display: flex; flex-direction: column; gap: 6px; }
+    .qc-field.qc-full { grid-column: 1 / -1; }
+    .qc-field label, .qc-legend { font-size: 13px; font-weight: 600; }
+    .qc-field input, .qc-field select { min-height: 46px; padding: 0 12px; border: 1px solid var(--qc-line); border-radius: 10px; font: inherit; font-size: 15px; background: #fff; color: var(--qc-ink); }
+    .qc-field input:focus, .qc-field select:focus { outline: 2px solid var(--qc-brand); outline-offset: 1px; }
+    .qc-check { display: flex; align-items: center; gap: 10px; font-size: 14px; min-height: 32px; }
+    .qc-check input { width: 18px; height: 18px; accent-color: var(--qc-brand); }
+    .qc-error { color: #B42318; font-size: 13px; min-height: 18px; margin: 4px 0 0; }
+    .qc-btn { width: 100%; min-height: 50px; margin-top: 8px; border: 0; border-radius: 12px; background: var(--qc-brand); color: #fff; font-family: inherit; font-weight: 600; font-size: 16px; cursor: pointer; }
+    .qc-btn:hover { filter: brightness(1.08); }
+    .qc-result { margin-top: 18px; padding: 18px; border-radius: 12px; background: #F1F5FD; display: none; }
+    .qc-result.qc-show { display: block; }
+    .qc-price { font-size: 32px; font-weight: 700; margin: 4px 0; }
+    .qc-break { margin: 10px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--qc-muted); }
+    .qc-break li { display: flex; justify-content: space-between; padding: 3px 0; }
+    .qc-note { font-size: 12px; color: var(--qc-muted); margin: 10px 0 0; }
+    @media (max-width: 480px) { .qc-grid { grid-template-columns: 1fr; } .qc-card { padding: 18px; } }
+  </style>
+
+  <form class="qc-card" novalidate>
+    <h2 class="qc-title">Get an instant shipping estimate</h2>
+    <p class="qc-sub">Answer four quick questions to see your price range.</p>
+    <div class="qc-grid">
+      <div class="qc-field qc-full">
+        <label for="qc-distance">Distance (miles)</label>
+        <input id="qc-distance" name="distance" type="number" inputmode="numeric" min="1" max="4000" placeholder="e.g. 850" required>
+      </div>
+      <div class="qc-field">
+        <label for="qc-vehicle">Vehicle type</label>
+        <select id="qc-vehicle" name="vehicle">
+          <option value="sedan">Sedan</option>
+          <option value="suv">SUV / Crossover</option>
+          <option value="pickup">Pickup truck</option>
+          <option value="motorcycle">Motorcycle</option>
+        </select>
+      </div>
+      <div class="qc-field">
+        <label for="qc-carrier">Carrier</label>
+        <select id="qc-carrier" name="carrier">
+          <option value="open">Open trailer</option>
+          <option value="enclosed">Enclosed trailer</option>
+        </select>
+      </div>
+      <div class="qc-field qc-full">
+        <label class="qc-check"><input type="checkbox" name="inoperable"> Vehicle does not run (needs winch)</label>
+        <label class="qc-check"><input type="checkbox" name="expedited"> Expedited pickup (1–2 days)</label>
+      </div>
+    </div>
+    <p class="qc-error" role="alert"></p>
+    <button class="qc-btn" type="submit">Calculate my quote</button>
+
+    <div class="qc-result" aria-live="polite">
+      <span>Estimated price</span>
+      <p class="qc-price"></p>
+      <ul class="qc-break"></ul>
+      <p class="qc-note">Estimate only. Final price depends on route, season and availability.</p>
+    </div>
+  </form>
+
+  <script>
+  (function () {
+    // ---- Pricing settings (edit these) ----
+    var RATES = {
+      perMile: [ { upTo: 500, rate: 1.00 }, { upTo: 1500, rate: 0.75 }, { upTo: Infinity, rate: 0.55 } ],
+      minimum: 250,
+      vehicle: { sedan: 1, suv: 1.15, pickup: 1.25, motorcycle: 0.8 },
+      enclosedExtra: 0.40,   // +40 %
+      inoperableFee: 150,
+      expeditedFee: 200,
+      rangeSpread: 0.10      // shows price ±10 %
+    };
+
+    var me = document.currentScript || document.getElementsByTagName("script")[document.getElementsByTagName("script").length - 1];
+    var root = me.closest(".qc-root");
+    var form = root.querySelector("form");
+    var errorEl = root.querySelector(".qc-error");
+    var resultEl = root.querySelector(".qc-result");
+    var money = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
+
+    function rateFor(miles) {
+      for (var i = 0; i < RATES.perMile.length; i++) {
+        if (miles <= RATES.perMile[i].upTo) return RATES.perMile[i].rate;
+      }
+      return RATES.perMile[RATES.perMile.length - 1].rate;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var miles = Number(form.distance.value);
+      if (!miles || miles < 1 || miles > 4000) {
+        errorEl.textContent = "Please enter a distance between 1 and 4,000 miles.";
+        resultEl.classList.remove("qc-show");
+        form.distance.focus();
+        return;
+      }
+      errorEl.textContent = "";
+
+      var lines = [];
+      var base = Math.max(miles * rateFor(miles), RATES.minimum);
+      lines.push(["Base (" + miles.toLocaleString("en-US") + " mi)", base]);
+
+      var vehicleMult = RATES.vehicle[form.vehicle.value] || 1;
+      var total = base * vehicleMult;
+      if (vehicleMult !== 1) lines.push(["Vehicle size adjustment", base * (vehicleMult - 1)]);
+
+      if (form.carrier.value === "enclosed") {
+        lines.push(["Enclosed trailer", total * RATES.enclosedExtra]);
+        total += total * RATES.enclosedExtra;
+      }
+      if (form.inoperable.checked) { total += RATES.inoperableFee; lines.push(["Non-running vehicle", RATES.inoperableFee]); }
+      if (form.expedited.checked) { total += RATES.expeditedFee; lines.push(["Expedited pickup", RATES.expeditedFee]); }
+
+      root.querySelector(".qc-price").textContent =
+        money(total * (1 - RATES.rangeSpread)) + " – " + money(total * (1 + RATES.rangeSpread));
+      root.querySelector(".qc-break").innerHTML = lines.map(function (l) {
+        return "<li><span>" + l[0] + "</span><span>" + (l[1] < 0 ? "−" + money(-l[1]) : money(l[1])) + "</span></li>";
+      }).join("");
+      resultEl.classList.add("qc-show");
+    });
+  })();
+  </script>
+</div>
+<!-- EMBED END -->
+</body>
+</html>

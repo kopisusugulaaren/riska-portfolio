@@ -1,0 +1,140 @@
+<!--
+  Business Climate Rank Estimator — self-contained embed.
+  Model: simplified four-variable estimate inspired by the World Bank "Doing Business" framework
+  (Ortiz, 2014). Not an official World Bank score.
+
+  Predicted rank = 35.187 + (11.284 × income group) − (0.676 × bank usage %)
+                   + (1.593 × outage losses %) + (0.181 × permit days)
+
+  Test case: income 4, bank 50 %, outage 5 %, permit days 30 → 59.918
+  Copy everything between "EMBED START" and "EMBED END" into a custom HTML/JS element.
+  Colors: dark blue, white and coral. All classes start with "rc-".
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Climate Rank Estimator</title>
+<style>body{margin:0;background:transparent}</style>
+</head>
+<body>
+<!-- EMBED START -->
+<div class="rc-root">
+  <style>
+    .rc-root { --rc-navy: #0B1F4B; --rc-navy-2: #132C66; --rc-coral: #FF6F5E; --rc-white: #FFFFFF; --rc-soft: #C9D3EA;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--rc-white); }
+    .rc-root * { box-sizing: border-box; }
+    .rc-card { background: var(--rc-navy); border-radius: 18px; padding: 26px; max-width: 520px; margin: 0 auto; }
+    .rc-title { margin: 0; font-size: 22px; line-height: 1.25; }
+    .rc-sub { margin: 6px 0 20px; color: var(--rc-soft); font-size: 14px; }
+    .rc-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .rc-field label { font-size: 13px; font-weight: 600; }
+    .rc-hint { font-size: 12px; color: var(--rc-soft); }
+    .rc-field input, .rc-field select { min-height: 46px; padding: 0 12px; border-radius: 10px; border: 1px solid #2C4583; background: var(--rc-navy-2); color: var(--rc-white); font: inherit; font-size: 15px; }
+    .rc-field input:focus, .rc-field select:focus { outline: 2px solid var(--rc-coral); outline-offset: 1px; }
+    .rc-error { color: #FFB4A9; font-size: 13px; min-height: 18px; margin: 0; }
+    .rc-btn { width: 100%; min-height: 50px; margin-top: 6px; border: 0; border-radius: 12px; background: var(--rc-coral); color: var(--rc-navy); font-family: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
+    .rc-btn:hover { filter: brightness(1.06); }
+    .rc-result { margin-top: 18px; padding: 18px; border-radius: 12px; background: var(--rc-white); color: var(--rc-navy); display: none; }
+    .rc-result.rc-show { display: block; }
+    .rc-rank { font-size: 40px; font-weight: 800; margin: 2px 0; }
+    .rc-pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .rc-strong { background: #D7F5E6; color: #0D5A35; }
+    .rc-average { background: #FFF1CC; color: #6B4A00; }
+    .rc-weak { background: #FFE0DB; color: #8A1C0E; }
+    .rc-note { font-size: 12px; margin: 12px 0 0; color: #4A5878; }
+    @media (max-width: 480px) { .rc-card { padding: 18px; } }
+  </style>
+
+  <form class="rc-card" novalidate>
+    <h2 class="rc-title">Ease of Doing Business — rank estimator</h2>
+    <p class="rc-sub">Lower rank = easier to do business.</p>
+
+    <div class="rc-field">
+      <label for="rc-income">Income group</label>
+      <select id="rc-income" name="income">
+        <option value="1">1 — High income</option>
+        <option value="2">2 — Upper-middle income</option>
+        <option value="3">3 — Lower-middle income</option>
+        <option value="4">4 — Low income</option>
+      </select>
+    </div>
+    <div class="rc-field">
+      <label for="rc-days">Days to obtain business permits &amp; licenses</label>
+      <input id="rc-days" name="days" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 30" required>
+    </div>
+    <div class="rc-field">
+      <label for="rc-bank">Firms using banks to finance investment (%)</label>
+      <input id="rc-bank" name="bank" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="0 – 100" required>
+    </div>
+    <div class="rc-field">
+      <label for="rc-outage">Sales lost to electrical outages (%)</label>
+      <input id="rc-outage" name="outage" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="0 – 100" required>
+    </div>
+
+    <p class="rc-error" role="alert"></p>
+    <button class="rc-btn" type="submit">Calculate</button>
+
+    <div class="rc-result" aria-live="polite">
+      <span>Predicted rank</span>
+      <p class="rc-rank"></p>
+      <span class="rc-pill"></span>
+      <p class="rc-note">Estimate based on a simplified four-variable model inspired by the World Bank Doing Business framework (Ortiz, 2014). Not an official World Bank score.</p>
+    </div>
+  </form>
+
+  <script>
+  (function () {
+    // Classification thresholds (edit if needed): rank <= strong → strong, <= average → average, else weak
+    var THRESHOLDS = { strong: 60, average: 120 };
+
+    var me = document.currentScript || document.getElementsByTagName("script")[document.getElementsByTagName("script").length - 1];
+    var root = me.closest(".rc-root");
+    var form = root.querySelector("form");
+    var errorEl = root.querySelector(".rc-error");
+    var resultEl = root.querySelector(".rc-result");
+
+    function predictRank(income, bank, outage, days) {
+      return 35.187 + (11.284 * income) - (0.676 * bank) + (1.593 * outage) + (0.181 * days);
+    }
+
+    function read(input, min, max) {
+      if (input.value.trim() === "") return null;
+      var n = Number(input.value);
+      if (isNaN(n) || n < min || (max !== undefined && n > max)) return null;
+      return n;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var income = Number(form.income.value);
+      var days = read(form.days, 0);
+      var bank = read(form.bank, 0, 100);
+      var outage = read(form.outage, 0, 100);
+
+      if (days === null) return fail("Permit days must be 0 or more.", form.days);
+      if (bank === null) return fail("Bank usage must be between 0 and 100.", form.bank);
+      if (outage === null) return fail("Outage losses must be between 0 and 100.", form.outage);
+      errorEl.textContent = "";
+
+      var rank = predictRank(income, bank, outage, days);
+      var label = rank <= THRESHOLDS.strong ? "strong" : rank <= THRESHOLDS.average ? "average" : "weak";
+      root.querySelector(".rc-rank").textContent = rank.toFixed(3);
+      var pill = root.querySelector(".rc-pill");
+      pill.className = "rc-pill rc-" + label;
+      pill.textContent = "A " + label + " estimate relative to typical EODB rankings";
+      resultEl.classList.add("rc-show");
+    });
+
+    function fail(message, input) {
+      errorEl.textContent = message;
+      resultEl.classList.remove("rc-show");
+      input.focus();
+    }
+  })();
+  </script>
+</div>
+<!-- EMBED END -->
+</body>
+</html>

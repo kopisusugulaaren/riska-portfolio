@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mailcraft — Responsive HTML Email Template</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background: #1B1F1D; color: #E9EEEB; }
+    header { max-width: 1080px; margin: 0 auto; padding: 36px 20px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; }
+    h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); }
+    header p { margin: 6px 0 0; color: #A9B5AF; max-width: 560px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toolbar button, .toolbar a {
+      min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #3A4440;
+      background: transparent; color: #E9EEEB; font: inherit; font-size: 14px; cursor: pointer;
+      display: inline-flex; align-items: center; text-decoration: none;
+    }
+    .toolbar button[aria-pressed="true"] { background: #E9EEEB; color: #1B1F1D; border-color: #E9EEEB; }
+    .stage { max-width: 1080px; margin: 0 auto; padding: 16px 20px 56px; display: flex; justify-content: center; }
+    .frame { width: 100%; max-width: 760px; transition: max-width .25s ease; background: #EEF2EF; border-radius: 14px; overflow: hidden; }
+    .frame.mobile { max-width: 390px; border: 10px solid #0E1110; border-radius: 36px; }
+    iframe { display: block; width: 100%; height: 1180px; border: 0; }
+    .notes { max-width: 1080px; margin: 0 auto 48px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .notes div { border: 1px solid #3A4440; border-radius: 12px; padding: 16px; }
+    .notes strong { display: block; margin-bottom: 4px; }
+    .notes span { color: #A9B5AF; font-size: 14px; }
+    footer { text-align: center; color: #A9B5AF; font-size: 13px; padding: 20px; border-top: 1px solid #2E3633; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Mailcraft</h1>
+      <p>A table-based, inline-CSS email template for a cleaning company’s “request received” message. Built to render in Gmail, Apple Mail and Outlook.</p>
+    </div>
+    <div class="toolbar" role="group" aria-label="Preview size">
+      <button type="button" data-view="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-view="mobile" aria-pressed="false">Mobile</button>
+      <a href="email.html" target="_blank" rel="noopener">Open raw email ↗</a>
+    </div>
+  </header>
+
+  <div class="stage">
+    <div class="frame" id="frame">
+      <iframe src="email.html" title="Email preview"></iframe>
+    </div>
+  </div>
+
+  <section class="notes" aria-label="Technical notes">
+    <div><strong>Tables + inline CSS</strong><span>Layout uses nested tables; every style is inlined so clients that strip &lt;style&gt; still render it.</span></div>
+    <div><strong>Bulletproof button</strong><span>VML fallback keeps the call-to-action a real button in Outlook for Windows.</span></div>
+    <div><strong>Mobile stacking</strong><span>The four steps stack into one column under 620px.</span></div>
+    <div><strong>Personalisation</strong><span><code>{{first_name}}</code> is a merge tag for your sending tool (Roundcube, Mailchimp…).</span></div>
+  </section>
+
+  <footer>Concept project by Riska Nanda Istiqomah · Fictional company</footer>
+
+  <script>
+    const frame = document.getElementById("frame");
+    document.querySelectorAll("[data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        frame.classList.toggle("mobile", btn.dataset.view === "mobile");
+        document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      });
+    });
+  </script>
+</body>
+</html>

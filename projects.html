@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <title>Projects — Riska Nanda Istiqomah</title>
+  <meta name="description" content="Front-end projects by Riska Nanda Istiqomah: dashboards, websites, e-commerce, WordPress and web tools.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html">Riska N. Istiqomah</a>
+      <div class="nav-links">
+        <a href="projects.html" aria-current="page">Work</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme-choice="system" aria-pressed="false">Auto</button>
+        </div>
+        <a class="btn btn-dark btn-sm" href="cv.html">View CV</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="container page-head">
+      <p class="eyebrow">Work</p>
+      <h1>Projects<sup>(<span id="project-count">0</span>)</sup></h1>
+      <p>University projects plus self-initiated concept projects, each built around a real kind of client request. Live projects include a demo and source code on GitHub.</p>
+      <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+    </section>
+
+    <section class="container projects-section" aria-label="Project list">
+      <div class="grid-projects" id="projects-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span data-year></span> Riska Nanda Istiqomah</span>
+      <span>Projects marked “Concept” are self-initiated practice projects.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
