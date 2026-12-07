@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a visit — CareLine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">+</span>CareLine</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn btn-primary" href="intake.html" aria-current="page">Book a visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Patient intake</span>
+        <h1 style="font-size:clamp(32px,4.5vw,48px)">Book your video visit</h1>
+        <p>Takes about three minutes. Your answers help your doctor prepare.</p>
+      </div>
+    </section>
+
+    <div class="form-wrap">
+      <ol class="stepper" aria-label="Form progress">
+        <li data-step-label="0">About you</li>
+        <li data-step-label="1">Your visit</li>
+        <li data-step-label="2">Schedule</li>
+        <li data-step-label="3">Review</li>
+      </ol>
+
+      <form id="intake" novalidate>
+        <fieldset data-step="0">
+          <legend>About you</legend>
+          <div class="fields">
+            <div class="field"><label for="first">First name</label><input id="first" name="first" autocomplete="given-name" required><span class="error" id="first-error"></span></div>
+            <div class="field"><label for="last">Last name</label><input id="last" name="last" autocomplete="family-name" required><span class="error" id="last-error"></span></div>
+            <div class="field"><label for="dob">Date of birth</label><input id="dob" name="dob" type="date" required><span class="error" id="dob-error"></span></div>
+            <div class="field"><label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 123-4567" required><span class="error" id="phone-error"></span></div>
+            <div class="field full"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="error" id="email-error"></span></div>
+          </div>
+        </fieldset>
+
+        <fieldset data-step="1" hidden>
+          <legend>Your visit</legend>
+          <div class="fields">
+            <div class="field full">
+              <label for="service">Type of visit</label>
+              <select id="service" name="service" required>
+                <option value="">Choose one…</option>
+                <option>Urgent care</option>
+                <option>Ongoing condition</option>
+                <option>Mental wellbeing</option>
+              </select>
+              <span class="error" id="service-error"></span>
+            </div>
+            <div class="field full">
+              <span style="font-weight:600;font-size:14px" id="symptoms-label">Symptoms (choose any)</span>
+              <div class="checks" role="group" aria-labelledby="symptoms-label">
+                <label class="check"><input type="checkbox" name="symptoms" value="Fever"> Fever</label>
+                <label class="check"><input type="checkbox" name="symptoms" value="Cough"> Cough</label>
+                <label class="check"><input type="checkbox" name="symptoms" value="Sore throat"> Sore throat</label>
+                <label class="check"><input type="checkbox" name="symptoms" value="Headache"> Headache</label>
+                <label class="check"><input type="checkbox" name="symptoms" value="Rash"> Rash</label>
+                <label class="check"><input type="checkbox" name="symptoms" value="Other"> Other</label>
+              </div>
+            </div>
+            <div class="field full">
+              <label for="details">Tell us more</label>
+              <textarea id="details" name="details" required placeholder="When did it start? Anything that makes it better or worse?"></textarea>
+              <span class="hint">At least 20 characters.</span>
+              <span class="error" id="details-error"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset data-step="2" hidden>
+          <legend>Choose a time</legend>
+          <div class="fields">
+            <div class="field"><label for="date">Preferred date</label><input id="date" name="date" type="date" required><span class="error" id="date-error"></span></div>
+            <div class="field">
+              <label for="time">Preferred time</label>
+              <select id="time" name="time" required>
+                <option value="">Choose a time…</option>
+                <option>Morning (8:00–12:00)</option>
+                <option>Afternoon (12:00–17:00)</option>
+                <option>Evening (17:00–21:00)</option>
+              </select>
+              <span class="error" id="time-error"></span>
+            </div>
+            <div class="field full">
+              <label class="check"><input type="checkbox" name="consent" id="consent" required> I agree to receive care by video and to the privacy notice.</label>
+              <span class="error" id="consent-error"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset data-step="3" hidden>
+          <legend>Review and confirm</legend>
+          <div class="review"><dl id="review-list"></dl></div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="back" hidden>Back</button>
+          <button type="submit" class="btn btn-primary" id="next" style="margin-left:auto">Continue</button>
+        </div>
+      </form>
+
+      <div class="success" id="success" hidden tabindex="-1">
+        <div class="icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h2>You're booked in!</h2>
+        <p id="success-text" style="color:var(--muted)"></p>
+        <a class="btn btn-primary" href="index.html">Back to home</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div><strong style="color:#fff">CareLine</strong><br>Online care for everyday health.</div>
+      <div><a href="index.html">Home</a> · <a href="contact.html">Contact</a></div>
+      <p class="note">Concept project by Riska Nanda Istiqomah. Demo form: nothing is sent or stored.</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

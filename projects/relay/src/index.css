@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-gov-50: #EFF5FF;
+  --color-gov-100: #DBE8FE;
+  --color-gov-600: #1D4ED8;
+  --color-gov-700: #1E40AF;
+  --color-gov-900: #172554;
+}
+
+html, body { overflow-x: hidden; }
+body { @apply bg-slate-100 text-slate-900 antialiased; }
+:focus-visible { outline: 2px solid var(--color-gov-600); outline-offset: 2px; }

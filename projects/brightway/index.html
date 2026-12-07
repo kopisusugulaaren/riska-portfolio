@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brightway Cleaning — Homes and offices, spotless every time</title>
+  <meta name="description" content="Brightway Cleaning offers home, office and move-out cleaning with vetted, insured cleaners. Get an instant estimate.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="redesign-badge" href="before.html">See the site before the redesign →</a>
+
+  <header class="header">
+    <div class="container header-in">
+      <a class="logo" href="./"><span aria-hidden="true">✦</span> Brightway</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">Why us</a>
+        <a href="tel:+15550175500" class="phone">(555) 017-5500</a>
+        <a class="btn btn-primary" href="#quote">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-in">
+        <div>
+          <p class="pill">Serving the metro area since 2014</p>
+          <h1>A spotless home, <span>without lifting a finger.</span></h1>
+          <p class="lead">Vetted, insured cleaners. Book in 60 seconds, reschedule anytime, and if something's missed we come back free.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#quote">Get my instant estimate</a>
+            <a class="btn btn-outline" href="#services">View services</a>
+          </div>
+          <ul class="ticks">
+            <li>Background-checked staff</li><li>Eco-friendly products</li><li>24-hour re-clean promise</li>
+          </ul>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div>
+          <div class="stat-card"><strong>2,400+</strong><span>homes cleaned this year</span></div>
+          <div class="room">
+            <div class="window"></div><div class="sofa"></div><div class="plant"></div><div class="shine"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="head"><p class="pill">Services</p><h2>Cleaning plans for every space</h2></div>
+        <div class="cards">
+          <article class="card"><div class="ico">🏠</div><h3>Home cleaning</h3><p>Weekly, fortnightly or one-off cleans for apartments and houses.</p></article>
+          <article class="card"><div class="ico">🏢</div><h3>Office cleaning</h3><p>After-hours cleaning for offices, studios and clinics.</p></article>
+          <article class="card"><div class="ico">📦</div><h3>Move-in / move-out</h3><p>Deep clean inside cabinets, appliances and windows. Bond-back friendly.</p></article>
+          <article class="card"><div class="ico">✨</div><h3>Deep clean</h3><p>Top-to-bottom reset for kitchens, bathrooms and every corner.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="pricing">
+      <div class="container quote-grid" id="quote">
+        <div>
+          <p class="pill">Instant estimate</p>
+          <h2>Know the price before you book</h2>
+          <p class="muted">Adjust the options and the estimate updates instantly. No sign-up needed.</p>
+          <ul class="ticks"><li>No hidden fees</li><li>Supplies included</li><li>Pay after the clean</li></ul>
+        </div>
+        <form class="quote" id="quote-form">
+          <div class="field">
+            <label for="type">Type of clean</label>
+            <select id="type" name="type">
+              <option value="standard">Standard clean</option>
+              <option value="deep">Deep clean</option>
+              <option value="move">Move-in / move-out</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="bedrooms">Bedrooms</label>
+              <div class="stepper"><button type="button" data-dec="bedrooms" aria-label="Fewer bedrooms">−</button><input id="bedrooms" name="bedrooms" type="number" min="0" max="8" value="2" inputmode="numeric"><button type="button" data-inc="bedrooms" aria-label="More bedrooms">+</button></div>
+            </div>
+            <div class="field">
+              <label for="bathrooms">Bathrooms</label>
+              <div class="stepper"><button type="button" data-dec="bathrooms" aria-label="Fewer bathrooms">−</button><input id="bathrooms" name="bathrooms" type="number" min="1" max="6" value="1" inputmode="numeric"><button type="button" data-inc="bathrooms" aria-label="More bathrooms">+</button></div>
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend>How often?</legend>
+            <div class="freq">
+              <label><input type="radio" name="freq" value="once" checked><span>One-time</span></label>
+              <label><input type="radio" name="freq" value="monthly"><span>Monthly <small>−10%</small></span></label>
+              <label><input type="radio" name="freq" value="biweekly"><span>Every 2 weeks <small>−15%</small></span></label>
+              <label><input type="radio" name="freq" value="weekly"><span>Weekly <small>−20%</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Extras</legend>
+            <div class="extras">
+              <label><input type="checkbox" name="extra" value="oven"> Inside oven <small>+$30</small></label>
+              <label><input type="checkbox" name="extra" value="fridge"> Inside fridge <small>+$25</small></label>
+              <label><input type="checkbox" name="extra" value="windows"> Interior windows <small>+$40</small></label>
+              <label><input type="checkbox" name="extra" value="laundry"> Laundry &amp; folding <small>+$20</small></label>
+            </div>
+          </fieldset>
+          <div class="total" aria-live="polite">
+            <span>Estimated price per visit</span>
+            <strong id="total">$0</strong>
+            <small id="saving"></small>
+          </div>
+          <button class="btn btn-primary full" type="submit">Book this clean</button>
+          <p class="note" id="book-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="head"><p class="pill">Why Brightway</p><h2>Cleaning you don't have to check</h2></div>
+        <div class="why">
+          <div><strong>Same cleaner</strong><p>Recurring plans keep the same cleaner, so they learn your home.</p></div>
+          <div><strong>Insured &amp; vetted</strong><p>Every cleaner is background-checked and covered by insurance.</p></div>
+          <div><strong>Flexible</strong><p>Skip or reschedule a visit up to 24 hours before at no cost.</p></div>
+          <div><strong>Re-clean promise</strong><p>Not happy? Tell us within 24 hours and we come back free.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-in">
+      <div><a class="logo" href="./"><span aria-hidden="true">✦</span> Brightway</a><p>Homes and offices, spotless every time.</p></div>
+      <div><p><a href="tel:+15550175500">(555) 017-5500</a><br><a href="mailto:hello@brightway.example">hello@brightway.example</a></p></div>
+      <p class="credit">Concept redesign by Riska Nanda Istiqomah · Brightway is a fictional company · Prices are examples.</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

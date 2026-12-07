@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aurelle — Fine jewellery, made slowly</title>
+  <meta name="description" content="Aurelle makes recycled-gold jewellery by hand in small batches.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="./">AURELLE</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#collections">Collections</a>
+      <a href="#story">Our story</a>
+      <a href="#craft">Craft</a>
+      <a href="#visit" class="nav-cta">Book a fitting</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="kicker reveal">Spring collection · 2026</p>
+        <h1 class="reveal">Jewellery made slowly,<br><em>to be worn for life.</em></h1>
+        <p class="lead reveal">Recycled 18k gold and ethically sourced stones, shaped by hand in our studio. Every piece is made to order.</p>
+        <div class="actions reveal">
+          <a class="btn btn-gold" href="#collections">Explore collections</a>
+          <a class="btn btn-line" href="#visit">Book a fitting</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="halo"></div>
+        <div class="ring ring-a"><span class="stone"></span></div>
+        <div class="ring ring-b"></div>
+        <div class="sparkle s1"></div><div class="sparkle s2"></div><div class="sparkle s3"></div>
+      </div>
+    </section>
+
+    <section class="marquee" aria-label="Brand values">
+      <div class="marquee-track">
+        <span>Recycled gold</span><span>✦</span><span>Conflict-free stones</span><span>✦</span><span>Lifetime polishing</span><span>✦</span><span>Made to order</span><span>✦</span>
+        <span>Recycled gold</span><span>✦</span><span>Conflict-free stones</span><span>✦</span><span>Lifetime polishing</span><span>✦</span><span>Made to order</span><span>✦</span>
+      </div>
+    </section>
+
+    <section class="section" id="collections">
+      <div class="section-head">
+        <p class="kicker">Collections</p>
+        <h2>Three ways to wear the light</h2>
+      </div>
+      <div class="collections">
+        <article class="piece">
+          <div class="piece-art art-ring" aria-hidden="true"><span></span></div>
+          <h3>Solène rings</h3>
+          <p>Slim bands with a single oval stone, set low so it never catches.</p>
+          <p class="price">From $680</p>
+        </article>
+        <article class="piece">
+          <div class="piece-art art-necklace" aria-hidden="true"><span></span></div>
+          <h3>Marée necklaces</h3>
+          <p>A fine chain carrying a pearl that rests just below the collarbone.</p>
+          <p class="price">From $420</p>
+        </article>
+        <article class="piece">
+          <div class="piece-art art-earring" aria-hidden="true"><span></span><span></span></div>
+          <h3>Étoile earrings</h3>
+          <p>Small hoops with a hand-cut star that turns with every movement.</p>
+          <p class="price">From $310</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-quote">
+        <p class="kicker">Our story</p>
+        <h2>“We make fewer pieces, so each one can be right.”</h2>
+      </div>
+      <div class="story-text">
+        <p>Aurelle began at a single bench with one rule: nothing leaves the studio unless we would wear it every day for twenty years.</p>
+        <p>We work only with recycled gold and stones we can trace. Each order is cast, filed, set and polished by the same pair of hands.</p>
+      </div>
+    </section>
+
+    <section class="section" id="craft">
+      <div class="section-head">
+        <p class="kicker">The craft</p>
+        <h2>From sketch to your hand</h2>
+      </div>
+      <ol class="craft">
+        <li><span class="num">01</span><h3>Design</h3><p>We sketch the piece with you, in the studio or by video.</p></li>
+        <li><span class="num">02</span><h3>Cast</h3><p>Recycled gold is melted and cast in small batches.</p></li>
+        <li><span class="num">03</span><h3>Set</h3><p>Stones are set by hand under the microscope.</p></li>
+        <li><span class="num">04</span><h3>Finish</h3><p>Polished, checked and boxed — about three weeks in all.</p></li>
+      </ol>
+    </section>
+
+    <section class="visit" id="visit">
+      <div>
+        <p class="kicker">Visit</p>
+        <h2>Book a private fitting</h2>
+        <p>Try every collection in our studio, or join a video fitting from home. Leave your email and we'll send available times.</p>
+      </div>
+      <form class="signup" id="signup" novalidate>
+        <label for="email">Email address</label>
+        <div class="signup-row">
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="signup-msg">
+          <button class="btn btn-gold" type="submit">Request times</button>
+        </div>
+        <p class="signup-msg" id="signup-msg" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>AURELLE</span>
+    <span>Concept project by Riska Nanda Istiqomah · Fictional brand</span>
+  </footer>
+
+  <!-- GSAP for scroll animations. The page still works if it fails to load. -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

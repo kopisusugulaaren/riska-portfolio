@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — CareLine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">+</span>CareLine</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a class="btn btn-primary" href="intake.html">Book a visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Contact</span>
+        <h1 style="font-size:clamp(32px,4.5vw,48px)">We're here to help</h1>
+        <p>Questions about billing, your account or a past visit? Send us a message and we'll reply within one business day.</p>
+      </div>
+    </section>
+
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <div class="card"><h3 style="margin-top:0">Patient support</h3><p>Mon–Sun, 7:00–22:00<br><a href="tel:+15550193300">(555) 019-3300</a></p></div>
+        <div class="card"><h3 style="margin-top:0">Email</h3><p><a href="mailto:support@careline.example">support@careline.example</a></p></div>
+        <div class="card"><h3 style="margin-top:0">Emergencies</h3><p>CareLine is not for emergencies. Call your local emergency number.</p></div>
+      </div>
+
+      <div>
+        <form id="contact" novalidate>
+          <div class="fields">
+            <div class="field"><label for="c-name">Full name</label><input id="c-name" name="name" autocomplete="name" required><span class="error" id="c-name-error"></span></div>
+            <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required><span class="error" id="c-email-error"></span></div>
+            <div class="field full">
+              <label for="c-topic">Topic</label>
+              <select id="c-topic" name="topic" required>
+                <option value="">Choose a topic…</option>
+                <option>Billing</option><option>My account</option><option>A past visit</option><option>Something else</option>
+              </select>
+              <span class="error" id="c-topic-error"></span>
+            </div>
+            <div class="field full"><label for="c-message">Message</label><textarea id="c-message" name="message" required></textarea><span class="error" id="c-message-error"></span></div>
+          </div>
+          <div class="form-actions"><button class="btn btn-primary" type="submit">Send message</button></div>
+        </form>
+        <div class="success" id="contact-success" hidden tabindex="-1">
+          <div class="icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h2>Message sent</h2>
+          <p style="color:var(--muted)">Thanks — our team will reply by email within one business day.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div><strong style="color:#fff">CareLine</strong><br>Online care for everyday health.</div>
+      <div><a href="index.html">Home</a> · <a href="intake.html">Book a visit</a></div>
+      <p class="note">Concept project by Riska Nanda Istiqomah. Demo form: nothing is sent or stored.</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

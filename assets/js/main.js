@@ -69,7 +69,7 @@ function projectLinks(p) {
   if (p.status !== "live") {
     return '<span class="soon">In progress</span>';
   }
-  const demo = `projects/${p.slug}/`;
+  const demo = `projects/${p.slug}/${p.demo || ""}`;
   const repo = `https://github.com/${SITE.github}/${SITE.repo}/tree/main/projects/${p.slug}`;
   return `<a class="demo" href="${demo}" target="_blank" rel="noopener">Live demo ↗</a>
           <a href="${repo}" target="_blank" rel="noopener">GitHub ↗</a>`;

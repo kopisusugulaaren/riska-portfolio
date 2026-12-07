@@ -1,0 +1,102 @@
+/*
+Theme Name: Keys & Notes
+Theme URI: https://github.com/kopisusugulaaren/riska-portfolio
+Author: Riska Nanda Istiqomah
+Description: A calm, mobile-friendly theme for a piano lessons studio. Hero, lesson packages, teacher bio, FAQ and booking call-to-action. Concept project.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 7.4
+License: GPL-2.0-or-later
+Text Domain: keys-and-notes
+*/
+
+:root {
+  --kn-ink: #1F1B24;
+  --kn-muted: #625B6B;
+  --kn-cream: #FBF8F3;
+  --kn-sand: #F1EAE0;
+  --kn-plum: #4B2E5A;
+  --kn-plum-dark: #36203F;
+  --kn-gold: #C8963E;
+  --kn-line: #E5DDD2;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--kn-cream); color: var(--kn-ink); font: 17px/1.7 "Lato", system-ui, sans-serif; }
+img { max-width: 100%; height: auto; }
+a { color: var(--kn-plum); }
+:focus-visible { outline: 3px solid var(--kn-gold); outline-offset: 2px; }
+h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; font-weight: 600; line-height: 1.15; margin: 0; }
+.kn-wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+.screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link:focus { position: fixed; top: 8px; left: 8px; width: auto; height: auto; clip: auto; background: #fff; padding: 10px 14px; z-index: 100; }
+
+/* Header */
+.kn-header { background: var(--kn-cream); border-bottom: 1px solid var(--kn-line); position: sticky; top: 0; z-index: 20; }
+.kn-header .kn-wrap { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 16px; }
+.kn-logo { font-family: "Playfair Display", Georgia, serif; font-size: 24px; text-decoration: none; color: var(--kn-ink); }
+.kn-logo span { color: var(--kn-gold); }
+.kn-nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; align-items: center; }
+.kn-nav a { text-decoration: none; color: var(--kn-ink); font-weight: 600; font-size: 15px; }
+.kn-menu-toggle { display: none; min-width: 44px; min-height: 44px; border: 1px solid var(--kn-line); border-radius: 10px; background: #fff; font: 600 14px inherit; cursor: pointer; }
+@media (max-width: 820px) {
+  .kn-menu-toggle { display: block; }
+  .kn-nav { display: none; position: absolute; top: 76px; left: 0; right: 0; background: var(--kn-cream); border-bottom: 1px solid var(--kn-line); padding: 8px 22px 18px; }
+  .kn-nav.is-open { display: block; }
+  .kn-nav ul { flex-direction: column; align-items: stretch; gap: 0; }
+  .kn-nav li a { display: block; padding: 12px 0; border-bottom: 1px solid var(--kn-line); }
+}
+
+/* Buttons */
+.kn-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; border: 2px solid transparent; }
+.kn-btn-primary { background: var(--kn-plum); color: #fff; }
+.kn-btn-primary:hover { background: var(--kn-plum-dark); color: #fff; }
+.kn-btn-outline { border-color: var(--kn-plum); color: var(--kn-plum); }
+
+/* Hero */
+.kn-hero { padding: 88px 0 96px; }
+.kn-hero .kn-wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+.kn-eyebrow { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--kn-gold); font-weight: 700; margin: 0 0 16px; }
+.kn-hero h1 { font-size: clamp(40px, 6vw, 66px); }
+.kn-hero p.kn-lead { font-size: 19px; color: var(--kn-muted); margin: 20px 0 32px; max-width: 520px; }
+.kn-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.kn-keys { aspect-ratio: 4 / 3; border-radius: 28px; background: var(--kn-plum); padding: 28px; display: flex; align-items: flex-end; box-shadow: 0 30px 60px -30px rgba(54, 32, 63, .6); }
+.kn-keys-row { position: relative; display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; width: 100%; height: 58%; }
+.kn-keys-row span { background: #fff; border-radius: 0 0 8px 8px; }
+.kn-keys-row i { position: absolute; top: 0; width: 6%; height: 60%; background: var(--kn-ink); border-radius: 0 0 5px 5px; }
+@media (max-width: 820px) { .kn-hero .kn-wrap { grid-template-columns: 1fr; } .kn-hero { padding: 48px 0 64px; } }
+
+/* Sections */
+.kn-section { padding: 88px 0; }
+.kn-section.alt { background: var(--kn-sand); }
+.kn-section-head { max-width: 620px; margin-bottom: 40px; }
+.kn-section h2 { font-size: clamp(30px, 4vw, 44px); }
+.kn-section-head p { color: var(--kn-muted); }
+.kn-packages { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.kn-package { background: #fff; border: 1px solid var(--kn-line); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; }
+.kn-package.featured { border: 2px solid var(--kn-plum); }
+.kn-package h3 { font-size: 24px; }
+.kn-price { font-family: "Playfair Display", Georgia, serif; font-size: 40px; margin: 14px 0 0; }
+.kn-price small { font-family: "Lato", sans-serif; font-size: 15px; color: var(--kn-muted); }
+.kn-package ul { padding-left: 20px; color: var(--kn-muted); margin: 16px 0 24px; }
+.kn-package .kn-btn { margin-top: auto; }
+.kn-teacher { display: grid; grid-template-columns: 320px 1fr; gap: 48px; align-items: center; }
+.kn-portrait { aspect-ratio: 4 / 5; border-radius: 24px; background: linear-gradient(160deg, #E9DCCB, #CBB49A); display: grid; place-items: center; font-family: "Playfair Display", serif; font-size: 64px; color: #fff; }
+.kn-teacher ul { color: var(--kn-muted); padding-left: 20px; }
+@media (max-width: 820px) { .kn-teacher { grid-template-columns: 1fr; } .kn-portrait { max-width: 280px; } }
+.kn-faq details { border-bottom: 1px solid var(--kn-line); padding: 18px 0; }
+.kn-faq summary { cursor: pointer; font-weight: 700; font-size: 18px; }
+.kn-faq details p { color: var(--kn-muted); margin: 8px 0 0; }
+.kn-cta { background: var(--kn-plum); color: #fff; border-radius: 28px; padding: clamp(32px, 6vw, 64px); text-align: center; }
+.kn-cta h2 { color: #fff; }
+.kn-cta p { color: #E6D9EC; margin: 14px auto 28px; max-width: 520px; }
+.kn-cta .kn-btn { background: var(--kn-gold); color: var(--kn-ink); }
+
+/* Content pages */
+.kn-content { padding: 64px 0; max-width: 760px; }
+.kn-content h1 { font-size: clamp(34px, 5vw, 48px); margin-bottom: 20px; }
+
+/* Footer */
+.kn-footer { border-top: 1px solid var(--kn-line); padding: 36px 0; color: var(--kn-muted); font-size: 15px; }
+.kn-footer .kn-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.kn-nav a.kn-btn-primary, .kn-nav a.kn-btn-primary:hover { color: #fff; }
