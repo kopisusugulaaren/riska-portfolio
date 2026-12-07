@@ -7,8 +7,8 @@ const SITE = {
   name: "Riska Nanda Istiqomah",
   github: "kopisusugulaaren",            // GitHub username
   repo: "riska-portfolio",               // repository name on GitHub
-  email: "YOUR-EMAIL@gmail.com",         // TODO: replace with your work email
-  upwork: "",                            // TODO: paste your Upwork profile URL (button hides while empty)
+  email: "riskanandaistiqomah@gmail.com", // work email
+  upwork: "https://www.upwork.com/freelancers/~01567f3e30eb7e81d6", // Upwork profile
   linkedin: ""                           // optional (button hides while empty)
 };
 
